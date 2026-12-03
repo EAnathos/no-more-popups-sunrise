@@ -1,0 +1,12 @@
+{
+  "no_more_popups.setting.advancement_messages": "Hide advancement chat messages",
+  "no_more_popups.setting.advancement_messages.tooltip": "Hide the chat lines the server sends when a player completes an advancement. Off by default.",
+  "no_more_popups.setting.advancement_toasts": "Hide advancement toasts",
+  "no_more_popups.setting.advancement_toasts.tooltip": "Hide the pop-up shown when the local player completes an advancement.",
+  "no_more_popups.setting.recipe_toasts": "Hide recipe toasts",
+  "no_more_popups.setting.recipe_toasts.tooltip": "Hide \"New Recipe Unlocked!\" pop-ups.",
+  "no_more_popups.setting.system_toasts": "Hide system toasts",
+  "no_more_popups.setting.system_toasts.tooltip": "Hide system notices such as narrator status, backups and pack downloads. Off by default.",
+  "no_more_popups.setting.tutorial_toasts": "Hide tutorial toasts",
+  "no_more_popups.setting.tutorial_toasts.tooltip": "Hide tutorial hints and their progress pop-ups."
+}

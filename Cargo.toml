@@ -1,7 +1,10 @@
 [package]
-name = "mod-no_more_poppus"
+name = "mod-no_more_popups"
 version = "0.1.0"
 edition = "2024"
+description = "Sunrise port of No More Pop-ups: hides selected client pop-ups and chat messages."
+license = "PolyForm-Noncommercial-1.0.0"
+repository = "https://github.com/EAnathos/no-more-popups-sunrise"
 
 [dependencies]
 # The pinned SDK's API crate, fetched into .sunrise/sdk/ by any `cargo sunrise-mod` command. Any other

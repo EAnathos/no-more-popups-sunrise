@@ -1,7 +1,7 @@
 id = "no_more_popups"
-name = "No More Popups"
+name = "No More Pop-ups"
 version = "0.1.0"
-description = "Removes various Minecraft in-game pop-ups and messages."
+description = "Removes selected Minecraft client pop-ups and advancement chat messages."
 authors = ["EAnathos"]
 license = "PolyForm-Noncommercial-1.0.0"
 # A native mod: Rust in src/, compiled by `cargo sunrise-mod build` against the game build [native] pins, beside data/ and assets/.

@@ -1,11 +1,11 @@
-# Contributing to No More Popups
+# Contributing to No More Pop-ups (Sunrise port)
 
-Thanks for helping build No More Popups.
+Thanks for helping build the Sunrise port of No More Pop-ups.
 
 ## Before opening an issue
 
 - Search existing issues and pull requests for the same report or proposal.
-- Use the issue forms for bugs and feature requests.
+- Open an issue for a bug or a feature request, with the details below.
 - For work beyond a small fix, describe the user problem and proposed behavior before implementation.
 - For bug reports, include the Sunrise build, mod version or commit, client/server context, reproduction steps and relevant logs. Do not attach full worlds or private files.
 
@@ -29,8 +29,6 @@ The README describes player-facing behavior. See [the development guide](docs/de
 - Do not commit directly to `main`, force-push shared branches or delete shared branches.
 - Keep pull requests focused. Update the README when player-facing behavior changes and `docs/architecture.md` when technical decisions change.
 
-<!-- Villagefolk-style projects may add `dev` as the integration branch: topic branches from `dev`, PRs back to `dev`, reviewed merges into `main` for release. State it here if used. -->
-
 ## Commit messages
 
 Use a concise Conventional Commit subject:
@@ -49,8 +47,8 @@ Common types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `build` and `c
 - Store user preferences in Sunrise settings; keep animation and detection state transient.
 - Handle disconnect, world change and unload as explicit reset paths.
 - Avoid server hooks, networking and mandatory dependencies unless a feature requires them.
-
-<!-- For a port, add: reimplement original behavior with Sunrise hooks and APIs rather than translating Java calls one-to-one; preserve the original license notice. -->
+- Reimplement original behavior with Sunrise hooks and APIs rather than translating Java mixins one-to-one.
+- Preserve the original project's MIT notice for any original code, behavior or asset that is reused.
 
 ## Pull requests
 
@@ -62,4 +60,4 @@ Prepare releases from a clean, up-to-date `main` with Sunrise's release tooling 
 
 ## License
 
-By contributing, you agree that your work can be distributed under this repository's [PolyForm Noncommercial License 1.0.0](LICENSE). Only submit material you have the right to contribute.
+Sunrise-specific contributions are distributed under this repository's [PolyForm Noncommercial License 1.0.0](LICENSE). The original project and its icon remain under the MIT License, with the notice preserved in [LICENSE](LICENSE). Only submit material you have the right to contribute.
