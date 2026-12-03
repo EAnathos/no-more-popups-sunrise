@@ -1,0 +1,7 @@
+summary = "Removes in-game pop-ups such as recipe unlocked, tutorial, advancements, system, narrator, and warnings."
+description = "No More Pop-ups Sunrise port removes in-game pop-ups including recipe unlocked, tutorial, advancements, system, narrator, resource pack warning, multiplayer warning, experimental world warning, and advancement messages in chat. Configurable via Sunrise settings."
+categories = ["utility"]
+
+[[screenshots]]
+path = "page/gallery/no_more_poppus-in-game.png"
+caption = "No More Popups shown in game"
