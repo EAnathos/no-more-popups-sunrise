@@ -74,9 +74,10 @@ with resources prepared from the user's own Java Edition install.
 
 ## Screenshot
 
-Before the first release, add a real in-game screenshot at
-`page/gallery/no_more_popups-in-game.png` showing the mod's settings page or a
-suppressed pop-up, then enable the `[[screenshots]]` entry in `page.toml`.
+The repository includes an in-game screenshot at
+`page/gallery/no_more_popups-in-game.png` showing the mod's settings page. It is
+enabled by the `[[screenshots]]` entry in `page.toml`. Replace it when the
+settings UI changes.
 
 ## Project map
 

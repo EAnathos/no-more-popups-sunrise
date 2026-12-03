@@ -9,7 +9,7 @@
 - [ ] Repository registered with the Sunrise registry and its pull request merged.
 - [ ] Update version and release notes through Sunrise's release tooling.
 - [ ] `icon.png` is the original project's MIT-licensed icon (400×400, under 256 KiB), and the MIT notice is preserved in [LICENSE](../LICENSE).
-- [ ] Add at least one real in-game screenshot under `page/gallery/` and enable the `[[screenshots]]` entry in `page.toml`.
+- [x] Add at least one real in-game screenshot under `page/gallery/` and enable the `[[screenshots]]` entry in `page.toml`.
 - [ ] Verify repository description, registry metadata and README links.
 - [ ] Confirm the published package contains no local SDK or build artifacts.
 

@@ -2,7 +2,6 @@ summary = "Removes selected in-game pop-ups such as recipe and advancement toast
 description = "Sunrise port of No More Pop-ups. Hides recipe unlocked, tutorial and advancement toasts by default, with optional system toasts and advancement chat messages. Each family can be toggled in Sunrise settings."
 categories = ["utility"]
 
-# Add at least one real in-game screenshot before the first release.
-# [[screenshots]]
-# path = "page/gallery/no_more_popups-in-game.png"
-# caption = "No More Pop-ups settings on the Sunrise mods screen"
+[[screenshots]]
+path = "page/gallery/no_more_popups-in-game.png"
+caption = "No More Pop-ups settings on the Sunrise mods screen"

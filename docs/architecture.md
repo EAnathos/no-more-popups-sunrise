@@ -74,8 +74,6 @@ genuinely needs them.
 
 ## Known checks before release
 
-- Add a real in-game screenshot under `page/gallery/` and enable the
-  `[[screenshots]]` entry in `page.toml`.
 - Validate every toggle in-game, including persistence across a restart and the
   reset paths after disconnect, world change and unload.
 - Decide whether the missing features above can be implemented with supported
