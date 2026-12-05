@@ -64,18 +64,22 @@ FastQuit toast is dropped even if "Hide system toasts" is off.
   Sunrise exposes neither call. The confirmation is a generic confirm screen
   with no dedicated `ScreenView.id`, and `ScreenView` carries no widget or
   message text, so the warning cannot be told apart from other confirmations.
+  [Tracked upstream](https://github.com/sunrise-org/sunrise/issues/8085).
 - **Resource pack compatibility warning.** The original overrides
   `PackCompatibility.isCompatible()`. Sunrise's closest hook,
   `resource_pack_status`, reports a client's answer to the server after a pack
   was offered; it does not expose or change local pack compatibility.
+  [Tracked upstream](https://github.com/sunrise-org/sunrise/issues/8086).
 - **Chunks Fade In messages.** The original intercepts
   `LocalPlayer.displayClientMessage`, which covers lines the client adds
   itself. `client_chat_received` explicitly does not receive those lines, and
   no other hook exposes local chat or action-bar text. Matching server chat
   instead would swallow unrelated messages while the original's flag is set.
+  [Tracked upstream](https://github.com/sunrise-org/sunrise/issues/8087).
 - **FrozenLib toasts.** The original matches the toast class name
   `net.frozenblock.lib...`. `ToastAddEvent` exposes only `kind`, `title` and
   `description`; matching titles would hide unrelated toasts.
+  [Tracked upstream](https://github.com/sunrise-org/sunrise/issues/8088).
 
 The modded compatibility toggles target the text these mods and datapacks
 print, not a class name. They keep working if a Sunrise port prints the same

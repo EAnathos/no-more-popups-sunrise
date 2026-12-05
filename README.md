@@ -31,15 +31,18 @@ pinned to. They are documented instead of being half-ported:
   `WorldOpenFlows.confirmWorldCreation` nor
   `PrimaryLevelData.worldGenSettingsLifecycle`, and the confirmation screen has
   no dedicated id or readable text.
+  [Tracked upstream](https://github.com/sunrise-org/sunrise/issues/8085).
 - **Resource pack compatibility warning.** No client hook exposes pack
   compatibility; `resource_pack_status` only reports a client's answer to a
-  server.
+  server. [Tracked upstream](https://github.com/sunrise-org/sunrise/issues/8086).
 - **Chunks Fade In messages.** The original intercepts
   `LocalPlayer.displayClientMessage`. Sunrise's `client_chat_received` does not
   receive lines the client adds itself, and no other hook exposes local chat or
   action-bar text.
+  [Tracked upstream](https://github.com/sunrise-org/sunrise/issues/8087).
 - **FrozenLib toasts.** The original matches the toast class name.
   `ToastAddEvent` exposes only the toast kind, title and description.
+  [Tracked upstream](https://github.com/sunrise-org/sunrise/issues/8088).
 
 The FastQuit, Nether Weather and Terralith toggles match the text those mods and
 datapacks print. They do not load those NeoForge mods; they keep working if a
