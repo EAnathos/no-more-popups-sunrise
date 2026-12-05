@@ -3,14 +3,16 @@
 ## Scope and decisions
 
 - Mod id: `no_more_popups`. Mod side: `client`.
-- Pinned Sunrise build: `94256510f74e6843754e0a93fd9e4da7e45b1056` (see `sunrise-mod.toml`).
+- Pinned Sunrise build: `94256510f74e6843754e0a93fd9e4da7e45b1056` (see
+  `sunrise-mod.toml`).
 - Client-only: no server hooks, no networking and no mandatory dependencies.
 - Settings use Sunrise's mod settings (`Registrar::register_setting` and
   `ClientHost::setting_bool`), so the game draws and persists them on the mod's
   page in Options > Mods.
 - Defaults match the original No More Pop-ups mod: recipe, tutorial and
-  advancement toasts are hidden; system toasts and advancement chat messages
-  are shown until the player enables them.
+  advancement toasts are hidden, narrator onboarding and the multiplayer
+  warning are skipped, while system toasts and advancement chat messages stay
+  visible until the player opts in. The modded compatibility toggles are off.
 
 ## Original project and port
 
@@ -21,21 +23,63 @@ calls one-to-one.
 
 ### Feature mapping
 
+General features:
+
 | Original mechanism | Sunrise port | Status |
 | --- | --- | --- |
-| `ToastManagerMixin` cancels recipe, tutorial, advancement and system toasts | `Hooks::toast_add` and `ToastKind` | Ported |
+| `ToastManagerMixin` cancels recipe, tutorial and advancement toasts | `Hooks::toast_add` and `ToastKind` | Ported |
+| `ToastManagerMixin` cancels system toasts | `Hooks::toast_add` with `ToastKind::System` | Ported |
 | `AdvancementMixin` cancels `chat.type.advancement.*` system chat lines | `Hooks::client_chat_received` and `TextContent::Translatable` | Ported |
+| `OptionsMixin` sets `skipMultiplayerWarning` | `Hooks::screen_opening` redirects `multiplayer_warning` to `ScreenTarget::Multiplayer` | Ported differently |
+| `OptionsMixin` sets `onboardAccessibility` and `AccessibilityMixin` closes the onboarding screen | `Hooks::screen_opening` redirects `onboarding` to `ScreenTarget::Title` | Ported differently |
+| `ExperimentalMixin` / `ExperimentalWorldMixin` suppress the experimental world warning | No matching hook or screen id | Not possible with the pinned API |
+| `ResourcePackMixin` forces `PackCompatibility.isCompatible()` | No client pack-compatibility hook | Not possible with the pinned API |
 | `ConfigSettings` / `ModConfig` JSON file and Cloth Config screen | `Hooks::register`, `SettingSpec` and `ClientHost::setting_bool` | Ported |
-| `OptionsMixin` sets `skipMultiplayerWarning` and `onboardAccessibility` | No dedicated option in the pinned API | Not ported |
-| `AccessibilityMixin` closes the narrator onboarding screen | `Hooks::screen_opening` can see the `onboarding` screen id | Not ported |
-| `ExperimentalMixin` / `ExperimentalWorldMixin` suppress the experimental world warning | No dedicated hook found in the pinned API | Not ported |
-| `ResourcePackMixin` forces `PackCompatibility.isCompatible` | No pack-compatibility hook found in the pinned API | Not ported |
-| Modded compatibility mixins match another mod's toast or chat text | `toast_add` / `client_chat_received` can match the title or message text | Not ported |
 
-The narrator onboarding and multiplayer warning need more investigation:
-`ScreenOpening::Cancel` keeps the current screen, which is not equivalent to
-vanilla setting `onboardAccessibility = false` or `skipMultiplayerWarning =
-true`. A correct port should not block the player on the previous screen.
+Modded compatibility features:
+
+| Original mechanism | Sunrise port | Status |
+| --- | --- | --- |
+| `ModdedToastMixin` matches FastQuit's system toast title | `toast_add` matches `"FastQuit"` in the title | Ported |
+| `ModdedMessageServerMixin` matches Nether Weather's load line | `client_chat_received` matches the system line text | Ported |
+| `ModdedMessageServerMixin` matches Terralith's load line | `client_chat_received` matches the system line text | Ported |
+| `ModdedMessageClientMixin` intercepts Chunks Fade In's `LocalPlayer.displayClientMessage` lines | No hook exposes lines the client adds itself | Not possible with the pinned API |
+| `ModdedToastMixin` matches the `net.frozenblock.lib` toast class | `toast_add` does not expose the toast class | Not possible with the pinned API |
+
+The multiplayer and narrator features cannot write vanilla's options file.
+`ScreenOpening::Cancel` only keeps the current screen, which would strand the
+player, so both prompts are answered with `ScreenOpening::Vanilla`: the warning
+opens the server list and onboarding opens the title screen. The replacement
+does not fire `screen_opening` a second time, so there is no loop.
+
+The original's `ModdedToastMixin` checks FastQuit before the generic system
+toggle. The port keeps that precedence: when "Hide FastQuit toasts" is on, the
+FastQuit toast is dropped even if "Hide system toasts" is off.
+
+### Why some features cannot be ported
+
+- **Experimental world warning.** The original changes the boolean passed to
+  `WorldOpenFlows.confirmWorldCreation` and makes
+  `PrimaryLevelData.worldGenSettingsLifecycle` return `Lifecycle.stable()`.
+  Sunrise exposes neither call. The confirmation is a generic confirm screen
+  with no dedicated `ScreenView.id`, and `ScreenView` carries no widget or
+  message text, so the warning cannot be told apart from other confirmations.
+- **Resource pack compatibility warning.** The original overrides
+  `PackCompatibility.isCompatible()`. Sunrise's closest hook,
+  `resource_pack_status`, reports a client's answer to the server after a pack
+  was offered; it does not expose or change local pack compatibility.
+- **Chunks Fade In messages.** The original intercepts
+  `LocalPlayer.displayClientMessage`, which covers lines the client adds
+  itself. `client_chat_received` explicitly does not receive those lines, and
+  no other hook exposes local chat or action-bar text. Matching server chat
+  instead would swallow unrelated messages while the original's flag is set.
+- **FrozenLib toasts.** The original matches the toast class name
+  `net.frozenblock.lib...`. `ToastAddEvent` exposes only `kind`, `title` and
+  `description`; matching titles would hide unrelated toasts.
+
+The modded compatibility toggles target the text these mods and datapacks
+print, not a class name. They keep working if a Sunrise port prints the same
+text, but they do not load or emulate the original NeoForge mods.
 
 ## Verified SDK behavior
 
@@ -49,13 +93,15 @@ API sources:
   fire another add event.
 - `client_chat_received` receives the decorated line as an owned `Text` tree.
   Translation keys are retained in `TextContent::Translatable`, so advancement
-  messages can be detected without matching localized text.
+  messages can be detected without matching localized text. The hook is not
+  told about lines the client adds itself.
 - `SettingSpec::toggle` registers a boolean setting, and
   `ClientHost::setting_bool` reads the player's value or its default. Settings
-  are client-only and available once a world is open.
+  are available in the title screen's config phase, so `screen_opening` can
+  read them while deciding which title screen to open.
 - `screen_opening` exposes `ScreenView.id`, including the title screens
-  `multiplayer_warning` and `onboarding`. Its `Cancel` answer keeps the current
-  screen, so it is not a drop-in replacement for the original options writes.
+  `multiplayer_warning` and `onboarding`. Both underscore ids and the
+  hyphenated spellings found in the same client binary are matched defensively.
 - `Hooks::register` runs once at startup and is the only place settings can be
   registered.
 
@@ -63,7 +109,7 @@ API sources:
 
 | File | Responsibility |
 | --- | --- |
-| `src/lib.rs` | Sunrise hook registration and the thin client-facing edge. |
+| `src/lib.rs` | Sunrise hook registration, screen redirection, chat and toast filtering. |
 | `src/config.rs` | Setting keys, defaults and the pure toast-family mapping. |
 | `assets/no_more_popups/lang/en_us.json` | English setting labels and tooltips. |
 | `assets/no_more_popups/lang/fr_fr.json` | French setting labels and tooltips. |
@@ -76,5 +122,5 @@ genuinely needs them.
 
 - Validate every toggle in-game, including persistence across a restart and the
   reset paths after disconnect, world change and unload.
-- Decide whether the missing features above can be implemented with supported
-  APIs, or document them as intentional differences from the original.
+- The four documented API limitations are intentional differences from the
+  original, not unfinished work.

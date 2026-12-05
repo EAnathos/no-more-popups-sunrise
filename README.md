@@ -7,29 +7,46 @@ toggle on the mod's page in **Options > Mods**; defaults match the original mod.
 
 ## Features
 
-| Feature | Default |
+| Toggle | Default |
 | --- | --- |
-| Recipe unlocked toasts | Hidden |
-| Tutorial toasts | Hidden |
-| Advancement toasts | Hidden |
-| System toasts (narrator status, backups, pack downloads) | Shown |
-| Advancement messages in chat | Shown |
+| Hide advancement toasts | On |
+| Hide recipe toasts | On |
+| Hide tutorial toasts | On |
+| Hide system toasts | Off |
+| Hide advancement chat messages | Off |
+| Skip the multiplayer warning | On |
+| Skip narrator onboarding | On |
+| Hide FastQuit toasts | Off |
+| Hide Nether Weather messages | Off |
+| Hide Terralith messages | Off |
 
 The mod leaves unrelated toasts alone, including now-playing music toasts.
 
-## Status
+## Differences from the original
 
-This is an early Sunrise port. The following original features are not ported
-yet:
+Four original features cannot be implemented with the Sunrise API this mod is
+pinned to. They are documented instead of being half-ported:
 
-- Narrator onboarding prompt
-- Multiplayer warning
-- Experimental world warning
-- Resource pack compatibility warning
-- Compatibility messages and toasts from other mods
+- **Experimental world warning.** Sunrise exposes neither
+  `WorldOpenFlows.confirmWorldCreation` nor
+  `PrimaryLevelData.worldGenSettingsLifecycle`, and the confirmation screen has
+  no dedicated id or readable text.
+- **Resource pack compatibility warning.** No client hook exposes pack
+  compatibility; `resource_pack_status` only reports a client's answer to a
+  server.
+- **Chunks Fade In messages.** The original intercepts
+  `LocalPlayer.displayClientMessage`. Sunrise's `client_chat_received` does not
+  receive lines the client adds itself, and no other hook exposes local chat or
+  action-bar text.
+- **FrozenLib toasts.** The original matches the toast class name.
+  `ToastAddEvent` exposes only the toast kind, title and description.
+
+The FastQuit, Nether Weather and Terralith toggles match the text those mods and
+datapacks print. They do not load those NeoForge mods; they keep working if a
+Sunrise port prints the same text.
 
 See [the architecture notes](docs/architecture.md) for the hook-by-hook
-mapping and the current API limitations.
+mapping and the exact API reasons.
 
 ## Multiplayer
 

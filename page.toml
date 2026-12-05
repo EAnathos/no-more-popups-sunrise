@@ -1,5 +1,5 @@
 summary = "Removes selected in-game pop-ups such as recipe and advancement toasts."
-description = "Sunrise port of No More Pop-ups. Hides recipe unlocked, tutorial and advancement toasts by default, with optional system toasts and advancement chat messages. Each family can be toggled in Sunrise settings."
+description = "Sunrise port of No More Pop-ups. Hides recipe, tutorial and advancement toasts by default, skips the multiplayer warning and narrator onboarding, and offers optional system-toast, advancement-chat and modded-message toggles. Experimental-world and resource-pack warnings, Chunks Fade In and FrozenLib cannot be ported with the current Sunrise API; see the README."
 categories = ["utility"]
 
 [[screenshots]]

@@ -3,10 +3,20 @@
   "no_more_popups.setting.advancement_messages.tooltip": "Masque les lignes de chat envoyées par le serveur quand un joueur termine un progrès. Désactivé par défaut.",
   "no_more_popups.setting.advancement_toasts": "Masquer les toasts d'avancement",
   "no_more_popups.setting.advancement_toasts.tooltip": "Masque la pop-up affichée quand le joueur local termine un progrès.",
+  "no_more_popups.setting.multiplayer_warning": "Ignorer l'avertissement multijoueur",
+  "no_more_popups.setting.multiplayer_warning.tooltip": "Ouvre directement la liste des serveurs au lieu d'afficher l'avertissement de sécurité du multijoueur.",
+  "no_more_popups.setting.narrator": "Ignorer l'accueil du narrateur",
+  "no_more_popups.setting.narrator.tooltip": "Ignore l'écran du premier lancement qui propose le narrateur et les réglages d'accessibilité.",
   "no_more_popups.setting.recipe_toasts": "Masquer les toasts de recette",
   "no_more_popups.setting.recipe_toasts.tooltip": "Masque les pop-ups « Nouvelle recette débloquée ! ».",
   "no_more_popups.setting.system_toasts": "Masquer les toasts système",
   "no_more_popups.setting.system_toasts.tooltip": "Masque les avis système comme l'état du narrateur, les sauvegardes et les téléchargements de packs. Désactivé par défaut.",
   "no_more_popups.setting.tutorial_toasts": "Masquer les toasts de tutoriel",
-  "no_more_popups.setting.tutorial_toasts.tooltip": "Masque les conseils de tutoriel et leurs pop-ups de progression."
+  "no_more_popups.setting.tutorial_toasts.tooltip": "Masque les conseils de tutoriel et leurs pop-ups de progression.",
+  "no_more_popups.setting.fastquit": "Masquer les toasts de FastQuit",
+  "no_more_popups.setting.fastquit.tooltip": "Masque la confirmation de sauvegarde affichée par le mod FastQuit. Prioritaire sur « Masquer les toasts système ». Désactivé par défaut.",
+  "no_more_popups.setting.nether_weather": "Masquer les messages de Nether Weather",
+  "no_more_popups.setting.nether_weather.tooltip": "Masque la ligne de chat affichée par Nether Weather au chargement de son datapack. Désactivé par défaut.",
+  "no_more_popups.setting.terralith": "Masquer les messages de Terralith",
+  "no_more_popups.setting.terralith.tooltip": "Masque la ligne de chat affichée par Terralith au chargement de son datapack. Désactivé par défaut."
 }

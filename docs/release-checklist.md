@@ -5,6 +5,7 @@
 - [ ] `cargo sunrise-mod check` and `cargo sunrise-mod build` succeed.
 - [ ] `cargo test` passes.
 - [ ] EAnathos has tested and validated the in-game checks in [the development guide](development.md), including all reset paths, or explicitly asked the agent to test.
+- [ ] The four documented API limitations in the README and architecture notes still hold for the pinned build.
 - [ ] Confirm client/server installation behavior as documented in the README.
 - [ ] Repository registered with the Sunrise registry and its pull request merged.
 - [ ] Update version and release notes through Sunrise's release tooling.

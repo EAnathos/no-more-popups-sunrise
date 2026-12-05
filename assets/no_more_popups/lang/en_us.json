@@ -3,10 +3,20 @@
   "no_more_popups.setting.advancement_messages.tooltip": "Hide the chat lines the server sends when a player completes an advancement. Off by default.",
   "no_more_popups.setting.advancement_toasts": "Hide advancement toasts",
   "no_more_popups.setting.advancement_toasts.tooltip": "Hide the pop-up shown when the local player completes an advancement.",
+  "no_more_popups.setting.multiplayer_warning": "Skip the multiplayer warning",
+  "no_more_popups.setting.multiplayer_warning.tooltip": "Open the server list directly instead of showing the multiplayer safety warning.",
+  "no_more_popups.setting.narrator": "Skip narrator onboarding",
+  "no_more_popups.setting.narrator.tooltip": "Skip the first-launch screen that offers the Narrator and accessibility settings.",
   "no_more_popups.setting.recipe_toasts": "Hide recipe toasts",
   "no_more_popups.setting.recipe_toasts.tooltip": "Hide \"New Recipe Unlocked!\" pop-ups.",
   "no_more_popups.setting.system_toasts": "Hide system toasts",
   "no_more_popups.setting.system_toasts.tooltip": "Hide system notices such as narrator status, backups and pack downloads. Off by default.",
   "no_more_popups.setting.tutorial_toasts": "Hide tutorial toasts",
-  "no_more_popups.setting.tutorial_toasts.tooltip": "Hide tutorial hints and their progress pop-ups."
+  "no_more_popups.setting.tutorial_toasts.tooltip": "Hide tutorial hints and their progress pop-ups.",
+  "no_more_popups.setting.fastquit": "Hide FastQuit toasts",
+  "no_more_popups.setting.fastquit.tooltip": "Hide the save confirmation shown by the FastQuit mod. Takes priority over \"Hide system toasts\". Off by default.",
+  "no_more_popups.setting.nether_weather": "Hide Nether Weather messages",
+  "no_more_popups.setting.nether_weather.tooltip": "Hide the chat line Nether Weather prints when its datapack loads. Off by default.",
+  "no_more_popups.setting.terralith": "Hide Terralith messages",
+  "no_more_popups.setting.terralith.tooltip": "Hide the chat line Terralith prints when its datapack loads. Off by default."
 }
